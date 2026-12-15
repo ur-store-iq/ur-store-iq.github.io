@@ -424,10 +424,6 @@
                 <p id="pin-modal-desc" class="text-sm text-slate-600 dark:text-slate-300">
                     أدخل رمز الحماية (PIN) لتفعيل صلاحيات نشر وتعديل وحذف التطبيقات.
                 </p>
-                <div id="pin-hint-box" class="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-2">
-                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
-                    <span>تلميح للتجربة: الرمز الافتراضي هو <strong dir="ltr" class="font-mono">1234</strong></span>
-                </div>
                 <div>
                     <label id="pin-input-label" class="block text-xs font-bold mb-1.5 text-slate-500">الرمز السري (PIN)</label>
                     <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]{4,8}" title="من 4 إلى 8 أرقام" autocomplete="off" maxlength="8" required placeholder="••••" dir="ltr"
@@ -1780,6 +1776,13 @@
                 return;
             }
 
+            // وضع المطور مخفي عن الزوار: يعمل فقط عند فتح الموقع مع #dev في آخر الرابط
+            if (window.location.hash !== '#dev') {
+                resetFilters();
+                window.scrollTo({ top: 0 });
+                return;
+            }
+
             secretTapCount += 1;
             clearTimeout(secretTapTimer);
 
@@ -1809,7 +1812,6 @@
             pinModalMode = mode;
             const title = document.getElementById('pin-modal-title');
             const desc = document.getElementById('pin-modal-desc');
-            const hint = document.getElementById('pin-hint-box');
             const label = document.getElementById('pin-input-label');
             const btn = document.getElementById('pin-submit-btn');
             const input = document.getElementById('pin-input');
@@ -1818,14 +1820,11 @@
             if (mode === 'change') {
                 title.innerHTML = `<i class="fa-solid fa-key text-amber-500"></i> <span>تغيير الرمز السري PIN</span>`;
                 desc.textContent = 'أدخل الرمز السري الجديد (4 إلى 8 أرقام) لحماية لوحة التحكم.';
-                hint.classList.add('hidden');
                 label.textContent = 'الرمز السري الجديد';
                 btn.textContent = 'حفظ الرمز الجديد';
             } else {
                 title.innerHTML = `<i class="fa-solid fa-shield-halved text-indigo-600"></i> <span>دخول وضع المطور</span>`;
                 desc.textContent = 'أدخل رمز الحماية (PIN) لتفعيل صلاحيات نشر وتعديل وحذف التطبيقات.';
-                // التلميح يظهر فقط ما دام الرمز الافتراضي لم يتغير
-                hint.classList.toggle('hidden', getStoredPin() !== '1234');
                 label.textContent = 'الرمز السري (PIN)';
                 btn.textContent = 'تأكيد الدخول';
             }
