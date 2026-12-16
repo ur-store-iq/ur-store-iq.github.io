@@ -1,0 +1,20 @@
+{
+ "id": "/domino.html",
+ "name": "دومنة أور",
+ "short_name": "دومنة أور",
+ "start_url": "domino.html",
+ "scope": "domino.html",
+ "display": "standalone",
+ "background_color": "#0a2119",
+ "theme_color": "#113126",
+ "lang": "ar",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "domino-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
