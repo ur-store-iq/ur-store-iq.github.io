@@ -32,7 +32,7 @@ jobs:
           g++ -O2 -o ex  "$GITHUB_WORKSPACE/tools/ex.cpp"  -lz
           g++ -O2 -o til "$GITHUB_WORKSPACE/tools/til.cpp" -lz
           ./ex iraq.osm.pbf
-          MAPDATE="$D" ./til iraq.urmap
+          MAPDATE="$D" ./til iraq.urmap 1
           python3 "$GITHUB_WORKSPACE/tools/split.py" iraq.urmap "$GITHUB_WORKSPACE" "$D"
 
       - name: رفع الخريطة الجديدة للموقع
